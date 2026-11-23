@@ -652,3 +652,5 @@ public RequiresScopesInstrumentation requiresScopesInstrumentation(List<ScopeChe
 - [RFC 6749 §3.3](https://datatracker.ietf.org/doc/html/rfc6749#section-3.3) — OAuth 2.0 access token scope format; defines scopes as case-sensitive strings.
 - [Spring Security `GrantedAuthority`](https://docs.spring.io/spring-security/reference/servlet/authorization/architecture.html) — the authority model this library binds the directive to.
 - [Spring Boot OAuth2 resource server properties](https://docs.spring.io/spring-boot/appendix/application-properties/index.html) — `spring.security.oauth2.resourceserver.jwt.*` (authority-prefix, authorities-claim-name, authorities-claim-delimiter).
+
+Maintained by [Igor Zarvanskyi](https://clutcher.dev), author of [Laminar Software Design](https://clutcher.dev/book/laminar-software-design/).
