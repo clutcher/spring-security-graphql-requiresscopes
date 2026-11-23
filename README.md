@@ -69,16 +69,16 @@ Add the starter dependency to your Spring Boot project:
 #### Gradle
 
 ```kotlin
-implementation("dev.clutcher.security:spring-security-graphql-requiresscopes-starter:1.0.0")
+implementation("dev.clutcher.spring-security:spring-security-graphql-requiresscopes-starter:1.1.0")
 ```
 
 #### Maven
 
 ```xml
 <dependency>
-    <groupId>dev.clutcher.security</groupId>
+    <groupId>dev.clutcher.spring-security</groupId>
     <artifactId>spring-security-graphql-requiresscopes-starter</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
 </dependency>
 ```
 
@@ -383,7 +383,7 @@ A complete walkthrough of a Spring Boot application using this library, from pro
 
 ```kotlin
 dependencies {
-    implementation("dev.clutcher.security:spring-security-graphql-requiresscopes-starter:1.0.0")
+    implementation("dev.clutcher.spring-security:spring-security-graphql-requiresscopes-starter:1.1.0")
     implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
     implementation("org.springframework.boot:spring-boot-starter-graphql")
     implementation("org.springframework.boot:spring-boot-starter-web")
