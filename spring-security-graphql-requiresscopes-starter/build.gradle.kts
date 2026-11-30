@@ -10,7 +10,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.security:spring-security-oauth2-resource-server")
 
-    compileOnly("com.graphql-java:graphql-java:25.0")
+    compileOnly("com.graphql-java:graphql-java:${rootProject.extra["graphqlJavaVersion"]}")
     compileOnly("org.springframework.security:spring-security-oauth2-jose")
     compileOnly("org.springframework.boot:spring-boot-security-oauth2-resource-server")
 
@@ -21,7 +21,5 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-security-oauth2-resource-server")
     testImplementation("org.springframework.security:spring-security-oauth2-resource-server")
     testImplementation("org.springframework.security:spring-security-oauth2-jose")
-    testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.assertj:assertj-core")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
