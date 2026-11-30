@@ -64,6 +64,8 @@ This project consists of two libraries:
 
 ### Installation
 
+The library requires Java 17 or later and Spring Boot 4 with Spring Security 7; it is built against Spring Boot 4.2 and graphql-java 26.
+
 Add the starter dependency to your Spring Boot project:
 
 #### Gradle
@@ -495,14 +497,16 @@ Bob lacks the `admin` scope. Stage 7 in the table above becomes:
 | 7 | `ScopePrefixAuthorityMatchStrategy.check(auth, "admin")` | Looks up `SCOPE_admin`; Bob's authorities are `[SCOPE_profile]`; returns `false` |
 | 8 | All strategies return `false` for the AND group; no other group | `AccessDeniedException("Access denied: insufficient scopes")` thrown from the fetcher |
 
-Spring's GraphQL exception handling converts the exception into a GraphQL error:
+Spring GraphQL's `SecurityDataFetcherExceptionResolver` converts the exception into a `FORBIDDEN` GraphQL error (`UNAUTHORIZED` for an anonymous caller):
 
 ```json
 {
   "errors": [
     {
-      "message": "Exception while fetching data (/adminPanel) : Access denied: insufficient scopes",
-      "path": ["adminPanel"]
+      "message": "Forbidden",
+      "locations": [{ "line": 1, "column": 3 }],
+      "path": ["adminPanel"],
+      "extensions": { "classification": "FORBIDDEN" }
     }
   ],
   "data": { "adminPanel": null }
@@ -568,10 +572,27 @@ public ClaimPrefixMappingStrategy claimPrefixMappingStrategy() {
 
 ### Use Without the Starter
 
+Declare the strategies and both instrumentations yourself; without a strategy bean every `@requiresScopes` field denies access:
+
 ```java
+@Bean
+public SimpleAuthorityMatchStrategy simpleAuthorityMatchStrategy() {
+    return new SimpleAuthorityMatchStrategy();
+}
+
+@Bean
+public ScopePrefixAuthorityMatchStrategy scopePrefixAuthorityMatchStrategy() {
+    return new ScopePrefixAuthorityMatchStrategy("SCOPE_");
+}
+
 @Bean
 public RequiresScopesInstrumentation requiresScopesInstrumentation(List<ScopeCheckStrategy> strategies) {
     return new RequiresScopesInstrumentation(strategies);
+}
+
+@Bean
+public AuthenticatedInstrumentation authenticatedInstrumentation() {
+    return new AuthenticatedInstrumentation();
 }
 ```
 
