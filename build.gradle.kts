@@ -22,7 +22,7 @@ subprojects {
 
     configure<JavaPluginExtension> {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(24)
+            languageVersion = JavaLanguageVersion.of(17)
         }
 
         withSourcesJar()
@@ -46,7 +46,12 @@ subprojects {
 
     configurePublishing()
 
+    tasks.withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
+    }
+
     tasks.named<Javadoc>("javadoc") {
+        options.encoding = "UTF-8"
         (options as StandardJavadocDocletOptions).addBooleanOption("Xdoclint:all,-missing", true)
     }
 
