@@ -1,11 +1,10 @@
 # CLAUDE.md
-# CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Spring Boot library that enforces the `@requiresScopes` and `@authenticated` GraphQL directives at field-execution time. README.md describes the directives, the strategies, the properties and the public API; read it before changing behaviour.
 
 ## Build & Test
 
-Gradle multi-project build. Java toolchain 24, Spring Boot 4.0.2, graphql-java 25.
+Gradle multi-project build on Spring Boot 4.2 and graphql-java 26. Gradle runs on any current JDK; the toolchain compiles to Java 17, the minimum of Spring Boot 4 and of consumers, so keep the code to Java 17 language features.
 
 ```bash
 ./gradlew build                                            # compile + test all modules
@@ -13,8 +12,15 @@ Gradle multi-project build. Java toolchain 24, Spring Boot 4.0.2, graphql-java 2
 ./gradlew test --tests "ClaimPrefixMappingStrategyTest"    # single test class
 ./gradlew test --tests "*Test.shouldReturnTrueWhen*"       # single test method (pattern)
 ./gradlew publishToMavenLocal                              # install both artifacts to ~/.m2
-./gradlew jreleaserFullRelease                             # Maven Central release (needs GITHUB_TOKEN, MAVENCENTRAL_USERNAME, MAVENCENTRAL_PASSWORD, GPG)
 ```
+
+## Release
+
+Release with the `release` skill in `.claude/skills/release`, which bumps the version, dry-runs JReleaser and then deploys to Maven Central and GitHub. JReleaser reads every credential from `~/.jreleaser/config.properties` and signs with the local `gpg` key, so keep credentials out of `build.gradle.kts` and never read the values of that file.
+
+## Commits
+
+Conventional commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `build:`): the release changelog is generated from them.
 
 ## Architecture
 
@@ -141,7 +147,3 @@ When touching matching semantics or scope evaluation, these are the authoritativ
 - **Apollo Router `apollo-router/src/plugins/authorization/scopes.rs`** (`HashSet::is_superset` on `String`) → `AuthorityMatcher` strict equals; `ScopePrefixAuthorityMatchStrategy` reading `OAuth2ResourceServerProperties.Jwt.authorityPrefix` to bridge raw scopes to prefixed authorities.
 - **Spring Security `AuthoritiesAuthorizationManager`** (`Collection.contains` via `String.equals`) → same strict rule.
 - **Spring Security `JwtGrantedAuthoritiesConverter`** (`WELL_KNOWN_AUTHORITIES_CLAIM_NAMES = ["scope", "scp"]`, `DEFAULT_AUTHORITY_PREFIX = "SCOPE_"`) → our conditional registers `ScopePrefixAuthorityMatchStrategy` only when the configured claim name falls within that default set.
-
-## Plan file
-
-The design rationale for the current autoconfig shape — including the target behaviour contract, alternatives considered, and verification strategy — is captured in `~/.claude-personal/plans/plan-all-fixes-encapsulated-hejlsberg.md`. Consult it when making structural changes to the autoconfig or strategy set.
